@@ -82,3 +82,12 @@ You can find a list of pre-tested RGB values for your shapes in the [colors.txt]
 |   03    | **Line**          |    [View Code](./bresenhams/line.cpp)    |
 
 ---
+
+### Midpoint Circle & Line Drawing Algorithm
+
+| Sr. No. | Program Name      |            Source File             |
+| :-----: | :---------------- | :--------------------------------: |
+|   01    | **Single Circle** | [View Code](./midpoint/circle.cpp) |
+|   02    | **Line**          |  [View Code](./midpoint/line.cpp)  |
+
+---
