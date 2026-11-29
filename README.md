@@ -102,3 +102,12 @@ You can find a list of pre-tested RGB values for your shapes in the [colors.txt]
 |   01    | **Flood Fill** | [View Code](./region/floodFill.cpp) |
 
 ---
+
+### Object Scalling
+
+| Sr. No. | Program Name |             Source File              |
+| :-----: | :----------- | :----------------------------------: |
+|   01    | **Square**   |  [View Code](./scalling/square.cpp)  |
+|   02    | **Triangle** | [View Code](./scalling/triangle.cpp) |
+
+---
