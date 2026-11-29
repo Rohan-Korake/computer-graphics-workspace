@@ -1,74 +1,79 @@
-
-#include <iostream>
 #include <GLUT/glut.h>
 using namespace std;
 
-void floodFill(int x, int y, float oldColor[3], float newColor[3])
+int pixels[120][120] = {0};
+
+void floodFill(int x, int y)
 {
-    float color[3];
+    if (pixels[x][y] != 0)
+        return;
 
-    glReadPixels(x, y, 1, 1, GL_RGB, GL_FLOAT, color);
+    pixels[x][y] = 1;
 
-    if (color[0] == oldColor[0] &&
-        color[1] == oldColor[1] &&
-        color[2] == oldColor[2])
+    floodFill(x + 1, y);
+    floodFill(x - 1, y);
+    floodFill(x, y + 1);
+    floodFill(x, y - 1);
+}
+
+void setup()
+{
+    for (int i = 30; i <= 90; i++)
     {
-        glColor3fv(newColor);
-        glBegin(GL_POINTS);
-        glVertex2i(x, y);
-        glEnd();
-
-        glFlush();
-
-        floodFill(x + 1, y, oldColor, newColor);
-        floodFill(x - 1, y, oldColor, newColor);
-        floodFill(x, y + 1, oldColor, newColor);
-        floodFill(x, y - 1, oldColor, newColor);
+        pixels[i][30] = 2;
+        pixels[i][90] = 2;
+        pixels[30][i] = 2;
+        pixels[90][i] = 2;
     }
+    floodFill(60, 60);
 }
 
 void display()
 {
     glClear(GL_COLOR_BUFFER_BIT);
-
-    // Draw rectangle
-    glColor3f(1.0, 1.0, 1.0);
+    glPointSize(10);
+    glColor3f(1, 1, 1);
 
     glBegin(GL_LINE_LOOP);
-    glVertex2i(100, 100);
-    glVertex2i(300, 100);
-    glVertex2i(300, 300);
-    glVertex2i(100, 300);
+    glVertex2i(30, 30);
+    glVertex2i(90, 30);
+    glVertex2i(90, 90);
+    glVertex2i(30, 90);
+
     glEnd();
 
+    glColor3f(0.0f, 1.0f, 0.0f); // Lime Green
+    glBegin(GL_POINTS);
+    for (int i = 30; i <= 90; i++)
+    {
+        for (int j = 30; j <= 90; j++)
+        {
+            if (pixels[i][j] == 1)
+                glVertex2i(i, j);
+        }
+    }
+    glEnd();
     glFlush();
-
-    // Flood fill
-    float oldColor[3] = {0.0, 0.0, 0.0};
-    float newColor[3] = {1.0, 0.0, 0.0};
-
-    floodFill(150, 150, oldColor, newColor);
 }
 
-void init()
+int init()
 {
-    glClearColor(0.0, 0.0, 0.0, 1.0);
-
-    gluOrtho2D(0, 500, 0, 500);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glColor3f(1.0f, 0.0f, 0.0f);
+    glClearColor(0, 0, 0, 1);
+    gluOrtho2D(0, 200, 0, 200);
 }
 
 int main(int argc, char **argv)
 {
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
-    glutInitWindowSize(500, 500);
+    glutInitWindowSize(800, 800);
+    glutInitWindowPosition(100, 100);
     glutCreateWindow("Flood Fill Algorithm");
-
     init();
-
+    setup();
     glutDisplayFunc(display);
-
     glutMainLoop();
-
     return 0;
 }
