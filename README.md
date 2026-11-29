@@ -37,9 +37,11 @@ You can find a list of pre-tested RGB values for your shapes in the [colors.txt]
 
 ### Scenes
 
-| Sr. No. | Program Name |          Source File           |
-| :-----: | :----------- | :----------------------------: |
-|   01    | **Home**     | [View Code](./scenes/home.cpp) |
+| Sr. No. | Program Name    |           Source File           |
+| :-----: | :-------------- | :-----------------------------: |
+|   01    | **Home**        | [View Code](./scenes/home.cpp)  |
+|   02    | **Cycle**       | [View Code](./scenes/cycle.cpp) |
+|   03    | **Diwali Diya** | [View Code](./scenes/diya.cpp)  |
 
 ---
 
@@ -63,13 +65,14 @@ You can find a list of pre-tested RGB values for your shapes in the [colors.txt]
 
 ---
 
-### Digital Differential Analyzer
+### Digital Differential Analyzer (DDA)
 
-| Sr. No. | Program Name         |               Source File                |
-| :-----: | :------------------- | :--------------------------------------: |
-|   01    | **12 Way Symmetric** | [View Code](./DDA/twelveWaySymmetry.cpp) |
-|   02    | **Single Circle**    |      [View Code](./DDA/circle.cpp)       |
-|   03    | **Line**             |       [View Code](./DDA/line.cpp)        |
+| Sr. No. | Program Name                    |                Source File                 |
+| :-----: | :------------------------------ | :----------------------------------------: |
+|   01    | **12 Way Symmetric**            |  [View Code](./DDA/twelveWaySymmetry.cpp)  |
+|   02    | **Single Circle**               |       [View Code](./DDA/circle.cpp)        |
+|   03    | **Line**                        |        [View Code](./DDA/line.cpp)         |
+|   04    | **Circle Trigonometric Method** | [View Code](./DDA/trigonometricMethod.cpp) |
 
 ---
 
@@ -89,5 +92,13 @@ You can find a list of pre-tested RGB values for your shapes in the [colors.txt]
 | :-----: | :---------------- | :--------------------------------: |
 |   01    | **Single Circle** | [View Code](./midpoint/circle.cpp) |
 |   02    | **Line**          |  [View Code](./midpoint/line.cpp)  |
+
+---
+
+### Region Filling
+
+| Sr. No. | Program Name   |             Source File             |
+| :-----: | :------------- | :---------------------------------: |
+|   01    | **Flood Fill** | [View Code](./region/floodFill.cpp) |
 
 ---

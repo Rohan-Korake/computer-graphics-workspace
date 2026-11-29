@@ -1,23 +1,22 @@
+
 #include <iostream>
 #include <GL/glut.h>
+#include <cmath>
 using namespace std;
 
-void display()
+void drawLine(int x0, int y0, int x1, int y1)
 {
-    int x1 = 100, y1 = 100;
-    int x2 = 400, y2 = 300;
+    int dx = x1 - x0;
+    int dy = y1 - y0;
 
-    int dx = x2 - x1;
-    int dy = y2 - y1;
+    int d = dy - (dx / 2);
 
-    int d = 2 * dy - dx;
-
-    int x = x1;
-    int y = y1;
+    int x = x0;
+    int y = y0;
 
     glBegin(GL_POINTS);
 
-    while (x <= x2)
+    while (x <= x1)
     {
         glVertex2i(x, y);
 
@@ -25,28 +24,34 @@ void display()
 
         if (d < 0)
         {
-            d = d + 2 * dy;
+            d += dy;
         }
         else
         {
             y++;
-            d = d + 2 * dy - 2 * dx;
+            d += dy - dx;
         }
     }
 
     glEnd();
+}
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glColor3f(1, 1, 1);
+    glPointSize(3);
+
+    drawLine(100, 100, 400, 250);
+
     glFlush();
 }
 
-int init()
+void init()
 {
-    glClear(GL_COLOR_BUFFER_BIT);
-    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    glColor3f(1.0f, 1.0f, 1.0f);
-    glMatrixMode(GL_PROJECTION);
-    glLoadIdentity();
+    glClearColor(0, 0, 0, 1);
     gluOrtho2D(0, 500, 0, 500);
-    glPointSize(2.0f);
 }
 
 int main(int argc, char **argv)
@@ -54,10 +59,11 @@ int main(int argc, char **argv)
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
     glutInitWindowSize(500, 500);
-    gluOrtho2D(0, 500, 0, 500);
-    glutCreateWindow("Midpoint Line Drawing");
+    glutCreateWindow("Midpoint Line Algorithm");
+
     init();
     glutDisplayFunc(display);
+
     glutMainLoop();
 
     return 0;
