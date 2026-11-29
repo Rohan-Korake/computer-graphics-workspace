@@ -120,3 +120,12 @@ You can find a list of pre-tested RGB values for your shapes in the [colors.txt]
 |   02    | **Triangle** | [View Code](./translation/triangle.cpp) |
 
 ---
+
+### Object Rotation
+
+| Sr. No. | Program Name |             Source File              |
+| :-----: | :----------- | :----------------------------------: |
+|   01    | **Square**   |  [View Code](./rotation/square.cpp)  |
+|   02    | **Triangle** | [View Code](./rotation/triangle.cpp) |
+
+---
