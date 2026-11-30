@@ -130,3 +130,11 @@ You can find a list of pre-tested RGB values for your shapes in the [colors.txt]
 |   02    | **Triangle** | [View Code](./rotation/triangle.cpp) |
 
 ---
+
+### Line Clipping
+
+| Sr. No. | Program Name         |                   Source File                   |
+| :-----: | :------------------- | :---------------------------------------------: |
+|   01    | **Cohen Sutherland** | [View Code](./lineClipping/cohenSutherland.cpp) |
+
+---
